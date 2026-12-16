@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Live activity and operational knowledge for the Knowledge Ratchet MCP server.">
+    <title>Knowledge Ratchet Monitor</title>
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles.css?v=0.3.0">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="system-rail">
+        <div class="brand-lockup">
+          <img src="/brand-mark.png" alt="" width="58" height="58">
+          <div>
+            <span class="brand-name">Knowledge Ratchet</span>
+            <span class="brand-mode">Monitor / local</span>
+          </div>
+        </div>
+
+        <section class="server-block" aria-labelledby="server-heading">
+          <div class="section-label-row">
+            <h2 id="server-heading">MCP server</h2>
+            <span class="live-state" id="server-state"><i></i> Connecting</span>
+          </div>
+          <div class="ratchet-gauge" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <dl class="telemetry" id="telemetry">
+            <div><dt>Transport</dt><dd>-</dd></div>
+            <div><dt>Version</dt><dd>-</dd></div>
+            <div><dt>Mode</dt><dd>-</dd></div>
+            <div><dt>Canonical</dt><dd>-</dd></div>
+            <div><dt>Drafts</dt><dd>-</dd></div>
+          </dl>
+        </section>
+
+        <section class="store-block" aria-labelledby="store-heading">
+          <h2 id="store-heading">Store</h2>
+          <p class="store-path" id="store-path">Resolving knowledge store...</p>
+          <div class="store-meta">
+            <span id="publish-state">Publication unknown</span>
+            <span id="store-revision">Revision -</span>
+          </div>
+        </section>
+
+        <p class="rail-note">STDIO sessions are client-owned. Ready means the catalog and managed store initialized successfully.</p>
+      </aside>
+
+      <main class="main-stage">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Operational memory / live index</p>
+            <h1>What the system knows now.</h1>
+            <p class="intro">Inspect the friction that became procedure, the evidence behind it, and the condition that will retire it.</p>
+          </div>
+          <button class="refresh-button" id="refresh-button" type="button">
+            <span class="refresh-mark" aria-hidden="true"></span>
+            Refresh catalog
+          </button>
+        </header>
+
+        <section class="ledger" aria-label="Ratchet activity">
+          <div class="activity-pane">
+            <div class="pane-heading">
+              <div>
+                <p class="pane-kicker">Activity ledger</p>
+                <h2>Ratchets</h2>
+              </div>
+              <span class="result-count" id="result-count">Loading</span>
+            </div>
+
+            <div class="filters">
+              <label class="search-field">
+                <span class="sr-only">Search ratchets</span>
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Search title, project, or tag" autocomplete="off">
+              </label>
+              <select id="scope-filter" aria-label="Filter by scope">
+                <option value="all">All scopes</option>
+                <option value="global">Global</option>
+                <option value="project">Project</option>
+                <option value="subsystem">Subsystem</option>
+                <option value="machine">Machine</option>
+              </select>
+            </div>
+
+            <div class="ratchet-list" id="ratchet-list" aria-live="polite">
+              <div class="loading-row"><i></i><span>Building the catalog...</span></div>
+            </div>
+          </div>
+
+          <article class="detail-pane" id="detail-pane" aria-live="polite">
+            <div class="detail-empty">
+              <div class="empty-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p>Select a ratchet to inspect its governing procedure and evidence.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js?v=0.3.0"></script>
+  </body>
+</html>

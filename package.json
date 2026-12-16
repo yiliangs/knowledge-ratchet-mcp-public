@@ -1,0 +1,30 @@
+{
+  "name": "@yiliangs/knowledge-ratchet-mcp",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Read-first MCP facade over Git-backed operational knowledge.",
+  "type": "module",
+  "bin": {
+    "knowledge-ratchet-mcp": "dist/src/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "monitor": "npm run build && node dist/src/monitor.js",
+    "monitor:start": "pwsh -NoProfile -File ./scripts/start-monitor.ps1",
+    "test": "npm run build && node --test dist/test/catalog.test.js dist/test/monitor.test.js dist/test/search.test.js dist/test/store.test.js test/monitor-format.test.mjs test/monitor-selection.test.mjs",
+    "smoke": "npm run build && node test/smoke.mjs && node test/write-smoke.mjs && node test/publication-modes.mjs review && node test/publication-modes.mjs automatic && node test/publication-modes.mjs recovery && node test/publication-modes.mjs minimal"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^7.0.2"
+  }
+}
